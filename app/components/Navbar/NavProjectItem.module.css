@@ -32,3 +32,9 @@
         font-size: 1rem;
     }
 }
+
+@media (min-width: 1281px) and (max-height: 1080px){
+    .project_item{
+        font-size: 1rem;
+    }
+}

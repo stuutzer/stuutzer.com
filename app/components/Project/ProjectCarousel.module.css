@@ -85,14 +85,31 @@
 @media (max-width: 640px){
     .container{
         gap: 1rem;
-        height: 22rem;
+        height: auto;
+    }
+
+    .slide{
+        height: auto;
+        max-width: 100cqw;
+    }
+
+    .image_wrapper{
+        height: auto;
+        width: min(calc(14rem * var(--ratio, 1)), calc(100cqw - 2px));
     }
 
     .viewport{
+        container-type: inline-size;
         padding: 4px 0 4px 4px;
     }
 
     .caption{
         font-size: 0.875rem;
+    }
+}
+
+@media (min-width: 1281px) and (max-height: 1080px){
+    .container{
+        height: min(42rem, 55vh);
     }
 }

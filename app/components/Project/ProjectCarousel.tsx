@@ -52,10 +52,11 @@ export default function ProjectCarousel({ images }: ProjectCarouselProps) {
       >
         <div className={styles.container}>
           {images.map((image, index) => {
-            const aspectRatio =
-              image.width && image.height
-                ? `${image.width} / ${image.height}`
-                : undefined;
+            const hasSize = image.width && image.height;
+            const aspectRatio = hasSize
+              ? `${image.width} / ${image.height}`
+              : undefined;
+            const ratio = hasSize ? image.width! / image.height! : undefined;
             return (
               <div key={index} className={styles.slide}>
                 <p className={styles.caption}>
@@ -67,7 +68,7 @@ export default function ProjectCarousel({ images }: ProjectCarouselProps) {
                   target="_blank"
                   rel="noopener noreferrer"
                   className={`${styles.image_wrapper} ${allLoaded ? styles.image_wrapper_loaded : ""}`}
-                  style={{ aspectRatio }}
+                  style={{ aspectRatio, "--ratio": ratio } as React.CSSProperties}
                   onClick={handleImageClick}
                 >
                   <img
