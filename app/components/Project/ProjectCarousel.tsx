@@ -4,7 +4,6 @@ import { useRef, useState } from "react";
 import useEmblaCarousel from "embla-carousel-react";
 import styles from "./ProjectCarousel.module.css";
 import ProjectGallery from "./ProjectGallery";
-import AltFill from "./AltFill";
 import type { ProjectImage } from "./Project";
 
 type ProjectCarouselProps = {
@@ -23,11 +22,6 @@ export default function ProjectCarousel({ images }: ProjectCarouselProps) {
   const allLoaded = images.every((image) => settled.has(image.src));
   const markSettled = (src: string) =>
     setSettled((prev) => (prev.has(src) ? prev : new Set(prev).add(src)));
-  const [failed, setFailed] = useState<Set<string>>(() => new Set());
-  const markFailed = (src: string) => {
-    markSettled(src);
-    setFailed((prev) => (prev.has(src) ? prev : new Set(prev).add(src)));
-  };
   const pointerStart = useRef<{ x: number; y: number } | null>(null);
   const dragged = useRef(false);
   const [galleryIndex, setGalleryIndex] = useState<number | null>(null);
@@ -76,7 +70,6 @@ export default function ProjectCarousel({ images }: ProjectCarouselProps) {
               ? `${image.width} / ${image.height}`
               : undefined;
             const ratio = hasSize ? image.width! / image.height! : undefined;
-            const showImage = allLoaded && !failed.has(image.src);
             return (
               <div key={index} className={styles.slide}>
                 <p className={styles.caption}>
@@ -91,20 +84,18 @@ export default function ProjectCarousel({ images }: ProjectCarouselProps) {
                   style={{ aspectRatio, "--ratio": ratio } as React.CSSProperties}
                   onClick={(event) => handleImageClick(event, index)}
                 >
-                  {!showImage && <AltFill text={image.alt} />}
                   <img
-                    className={`${styles.image} ${showImage ? styles.image_loaded : ""}`}
+                    className={`${styles.image} ${allLoaded ? styles.image_loaded : ""}`}
                     src={image.src}
                     alt={image.alt}
                     draggable={false}
                     ref={(el) => {
                       if (el && el.complete && !settled.has(image.src)) {
-                        if (el.naturalWidth === 0) markFailed(image.src);
-                        else markSettled(image.src);
+                        markSettled(image.src);
                       }
                     }}
                     onLoad={() => markSettled(image.src)}
-                    onError={() => markFailed(image.src)}
+                    onError={() => markSettled(image.src)}
                   />
                 </a>
               </div>
