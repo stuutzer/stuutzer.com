@@ -83,20 +83,21 @@
 }
 
 @media (max-width: 640px){
+    /* First image sets the row height; the rest match it at their own ratio */
     .container{
+        align-items: flex-start;
         gap: 1rem;
         height: auto;
     }
 
     .slide{
         height: auto;
-        max-width: 100cqw;
     }
 
     .image_wrapper{
-        flex: 1 0 auto;
-        height: auto;
-        width: min(calc(14rem * var(--ratio, 1)), calc(100cqw - 2px));
+        flex: none;
+        height: min(14rem, calc((100cqw - 2px) / var(--first-ratio, 1)));
+        width: auto;
     }
 
     .viewport{
@@ -104,8 +105,11 @@
         padding: 4px 0 4px 4px;
     }
 
+    /* Wrap to the image's width instead of widening the slide */
     .caption{
         font-size: 0.875rem;
+        min-width: 100%;
+        width: 0;
     }
 }
 

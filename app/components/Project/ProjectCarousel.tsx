@@ -48,6 +48,10 @@ export default function ProjectCarousel({ images }: ProjectCarouselProps) {
     if (!dragged.current) setGalleryIndex(index);
   };
 
+  const first = images[0];
+  const firstRatio =
+    first?.width && first.height ? first.width / first.height : undefined;
+
   return (
     <div className={styles.carousel}>
       <div
@@ -56,7 +60,10 @@ export default function ProjectCarousel({ images }: ProjectCarouselProps) {
         onPointerDown={handlePointerDown}
         onPointerMove={handlePointerMove}
       >
-        <div className={styles.container}>
+        <div
+          className={styles.container}
+          style={{ "--first-ratio": firstRatio } as React.CSSProperties}
+        >
           {images.map((image, index) => {
             const hasSize = image.width && image.height;
             const aspectRatio = hasSize
