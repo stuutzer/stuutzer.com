@@ -1,0 +1,15 @@
+.alt_fill{
+    fill: #9F9F9E;
+    font-family: var(--font-times), 'Times New Roman', Times, serif;
+    height: 100%;
+    inset: 0;
+    overflow: visible;
+    pointer-events: none;
+    position: absolute;
+    width: 100%;
+}
+
+/* The global * rule sets Arial Narrow on every element, so <text> can't just inherit */
+.alt_fill text{
+    font-family: inherit;
+}

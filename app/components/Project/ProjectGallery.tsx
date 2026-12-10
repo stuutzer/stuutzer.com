@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import styles from "./ProjectGallery.module.css";
 import carouselStyles from "./ProjectCarousel.module.css";
+import AltFill from "./AltFill";
 import type { ProjectImage } from "./Project";
 
 type ProjectGalleryProps = {
@@ -38,10 +39,24 @@ export default function ProjectGallery({
   });
 
   const image = images[index];
+  const [loadedSrc, setLoadedSrc] = useState<string | null>(null);
+  const loaded = loadedSrc === image.src;
 
   return (
     <div className={styles.gallery} role="dialog" aria-modal="true">
-      <img className={styles.image} src={image.src} alt={image.alt} />
+      <div className={styles.frame}>
+        {!loaded && <AltFill text={image.alt} />}
+        <img
+          key={image.src}
+          className={`${styles.image} ${loaded ? "" : styles.image_pending}`}
+          src={image.src}
+          alt={image.alt}
+          ref={(el) => {
+            if (el && el.complete && el.naturalWidth > 0) setLoadedSrc(image.src);
+          }}
+          onLoad={() => setLoadedSrc(image.src)}
+        />
+      </div>
       <div className={styles.sidebar}>
         <button
           type="button"
