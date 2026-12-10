@@ -94,6 +94,7 @@
     }
 
     .image_wrapper{
+        flex: 1 0 auto;
         height: auto;
         width: min(calc(14rem * var(--ratio, 1)), calc(100cqw - 2px));
     }
