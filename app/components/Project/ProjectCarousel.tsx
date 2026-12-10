@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 import useEmblaCarousel from "embla-carousel-react";
 import styles from "./ProjectCarousel.module.css";
+import ProjectGallery from "./ProjectGallery";
 import type { ProjectImage } from "./Project";
 
 type ProjectCarouselProps = {
@@ -23,6 +24,7 @@ export default function ProjectCarousel({ images }: ProjectCarouselProps) {
     setSettled((prev) => (prev.has(src) ? prev : new Set(prev).add(src)));
   const pointerStart = useRef<{ x: number; y: number } | null>(null);
   const dragged = useRef(false);
+  const [galleryIndex, setGalleryIndex] = useState<number | null>(null);
 
   const handlePointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
     pointerStart.current = { x: event.clientX, y: event.clientY };
@@ -38,8 +40,12 @@ export default function ProjectCarousel({ images }: ProjectCarouselProps) {
     }
   };
 
-  const handleImageClick = (event: React.MouseEvent<HTMLAnchorElement>) => {
-    if (dragged.current) event.preventDefault();
+  const handleImageClick = (
+    event: React.MouseEvent<HTMLAnchorElement>,
+    index: number,
+  ) => {
+    event.preventDefault();
+    if (!dragged.current) setGalleryIndex(index);
   };
 
   return (
@@ -69,7 +75,7 @@ export default function ProjectCarousel({ images }: ProjectCarouselProps) {
                   rel="noopener noreferrer"
                   className={`${styles.image_wrapper} ${allLoaded ? styles.image_wrapper_loaded : ""}`}
                   style={{ aspectRatio, "--ratio": ratio } as React.CSSProperties}
-                  onClick={handleImageClick}
+                  onClick={(event) => handleImageClick(event, index)}
                 >
                   <img
                     className={`${styles.image} ${allLoaded ? styles.image_loaded : ""}`}
@@ -90,6 +96,14 @@ export default function ProjectCarousel({ images }: ProjectCarouselProps) {
           })}
         </div>
       </div>
+      {galleryIndex !== null && (
+        <ProjectGallery
+          images={images}
+          index={galleryIndex}
+          onIndexChange={setGalleryIndex}
+          onClose={() => setGalleryIndex(null)}
+        />
+      )}
     </div>
   );
 }

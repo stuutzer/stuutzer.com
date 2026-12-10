@@ -1,0 +1,75 @@
+/* Stretched type keeps its 1x box, so reserve the extra 4x it draws into */
+.close {
+  grid-column: 2;
+  grid-row: 1;
+  margin: 0 0 calc(var(--nav-size) * 4);
+  transform-origin: top;
+}
+
+.gallery {
+  --nav-size: 36px;
+  background: rgb(240 246 253 / 0.75);
+  box-sizing: border-box;
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: 1fr auto;
+  grid-template-rows: auto 1fr auto;
+  inset: 0;
+  padding: 2rem;
+  position: fixed;
+  z-index: 1000;
+}
+
+.image {
+  grid-column: 1 / 3;
+  grid-row: 2;
+  height: 100%;
+  min-height: 0;
+  min-width: 0;
+  object-fit: contain;
+  width: 100%;
+}
+
+.nav {
+  background: none;
+  border: none;
+  color: inherit;
+  cursor: pointer;
+  font-family: var(--font-times), 'Times New Roman', Times, serif;
+  font-size: var(--nav-size);
+  font-weight: 400;
+  letter-spacing: -0.1rem;
+  line-height: 1;
+  padding: 0;
+  transform: scaleY(5);
+}
+
+.pager {
+  align-items: flex-end;
+  display: flex;
+  grid-column: 1 / 3;
+  grid-row: 3;
+  justify-content: space-between;
+}
+
+.pager .nav {
+  margin: calc(var(--nav-size) * 4) 0 0;
+  transform-origin: bottom;
+}
+
+.sidebar .caption {
+  grid-column: 1;
+  grid-row: 1;
+  margin: 0;
+}
+
+.sidebar {
+  display: contents;
+}
+
+@media (max-width: 640px){
+  .gallery {
+    --nav-size: 28px;
+    padding: 1rem;
+  }
+}
