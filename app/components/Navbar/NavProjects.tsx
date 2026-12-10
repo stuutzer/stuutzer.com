@@ -17,10 +17,11 @@ export default async function NavProjects() {
       <h2 className={styles.title}>Check Out My Stuff</h2>
       <div className={styles.divider} />
       <ul className={styles.project_items}>
-        {projects.map((project) => (
+        {projects.map((project, i) => (
           <NavProjectItem
             key={project.id}
             href={`/projects/${project.slug}`}
+            isHome={i === 0}
             itemName={project.title}
             date={formatShortDate(project.date)}
           />

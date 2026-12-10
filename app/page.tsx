@@ -1,13 +1,21 @@
-import { getProjectSummaries } from "@/lib/projects";
+import { notFound } from "next/navigation";
+import type { Metadata } from "next";
 
-// Static export can't issue a server redirect, so send visitors on with a meta refresh.
+import ProjectView from "@/app/components/Project/ProjectView";
+import { getProjects } from "@/lib/projects";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const [first] = await getProjects();
+  if (!first) return {};
+  return {
+    title: `${first.title} — stuutzer`,
+    description: first.description,
+    alternates: { canonical: `/projects/${first.slug}` },
+  };
+}
+
 export default async function Home() {
-  const [first] = await getProjectSummaries();
-  const href = first ? `/projects/${first.slug}` : "/404";
-  return (
-    <>
-      <meta httpEquiv="refresh" content={`0;url=${href}`} />
-      <a href={href}>Continue</a>
-    </>
-  );
+  const [first] = await getProjects();
+  if (!first) notFound();
+  return <ProjectView project={first} />;
 }

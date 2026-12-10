@@ -9,15 +9,17 @@ interface NavProjectItemProps {
   href: string;
   itemName: string;
   date: string;
+  isHome?: boolean;
 }
 
 export default function NavProjectItem({
   href,
   itemName,
   date,
+  isHome = false,
 }: NavProjectItemProps) {
   const pathname = usePathname();
-  const isActive = pathname === href;
+  const isActive = pathname === href || (isHome && pathname === "/");
 
   return (
     <li className={styles.project_item}>
