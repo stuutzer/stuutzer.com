@@ -57,11 +57,10 @@
   transform-origin: bottom;
 }
 
-/* Drop to the X's cap height, which the stretch pushes down from its box top */
 .sidebar .caption {
   grid-column: 1;
   grid-row: 1;
-  margin: calc(var(--nav-size) * 0.8) 0 0;
+  margin: 0;
 }
 
 .sidebar {
