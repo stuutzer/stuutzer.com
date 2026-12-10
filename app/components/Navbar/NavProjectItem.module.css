@@ -4,23 +4,23 @@
 }
 
 .project_item:hover{
-    outline: 1px solid #A7ADB2;
     background: linear-gradient(180deg, #EDF1F4 0%, #ECF0F6 100%);
+    outline: 1px solid #A7ADB2;
 }
 
 .project_link{
-    display: flex;
     align-items: center;
+    display: flex;
     gap: 0.5rem;
-    width: 100%;
     padding: 0.25rem;
+    width: 100%;
 }
 
 .active_icon{
     flex-shrink: 0;
-    width: 1rem;
     height: 1rem;
     object-fit: contain;
+    width: 1rem;
 }
 
 .time{

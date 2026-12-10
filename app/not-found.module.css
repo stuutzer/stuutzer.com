@@ -1,12 +1,12 @@
 .main{
-  border-radius: 0.625rem 0.625rem 0 0;
-  outline: 1px solid #9FA4B3;
   background: #ff0000;
+  border-radius: 0.625rem 0.625rem 0 0;
   height: 100%;
+  outline: 1px solid #9FA4B3;
+  overflow: hidden;
   padding: 4rem;
   position: relative;
   width: 100%;
-  overflow: hidden;
 }
 
 .alert_a{
@@ -32,11 +32,11 @@
 }
 
 .mascot{
-  position: absolute;
-  top: 0;
-  right: 0;
-  max-width: 50%;
   height: auto;
+  max-width: 50%;
+  position: absolute;
+  right: 0;
+  top: 0;
 }
 
 @media (max-width: 1000px){

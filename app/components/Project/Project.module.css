@@ -14,8 +14,8 @@
 
 .description{
     font-size: 18px;
-    white-space: pre-wrap;
     max-width: 80rem;
+    white-space: pre-wrap;
 }
 
 .header{
@@ -38,7 +38,7 @@
 .title_wrapper{
     align-items: center;
     display: flex;
-    height: 12rem;    
+    height: 12rem;
     justify-content: center;
     width: fit-content;
 }

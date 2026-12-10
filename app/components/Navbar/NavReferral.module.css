@@ -1,15 +1,15 @@
 .container{
-    position: relative;
     height: 8.25rem;
     margin: auto 0.3rem 0.3rem;
     outline: 1px solid #9FA4B3;
     overflow: hidden;
+    position: relative;
 }
 
 .link{
     display: block;
-    position: relative;
     height: 100%;
+    position: relative;
     width: 100%;
 }
 
