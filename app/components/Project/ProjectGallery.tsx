@@ -29,9 +29,11 @@ export default function ProjectGallery({
     };
     document.addEventListener("keydown", handleKeyDown);
     document.body.style.overflow = "hidden";
+    document.body.dataset.galleryOpen = "";
     return () => {
       document.removeEventListener("keydown", handleKeyDown);
       document.body.style.overflow = "";
+      delete document.body.dataset.galleryOpen;
     };
   });
 

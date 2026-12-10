@@ -16,6 +16,10 @@
     text-decoration: none;
 }
 
+:global(body[data-gallery-open]) .title{
+    color: #aaaaaa;
+}
+
 .header{
     align-items: center;
     background: linear-gradient(180deg, #FFF 0%, #BDD6F2 25%, #F5F6FD 54.81%, #CCDBEF 75%, #E8EFFD 100%);
