@@ -9,7 +9,8 @@ const referrals = [
     { src: "/lawrence.webp", alt: "Lawrence", href: "https://blackpri0r.dev" },
     { src: "/nic.webp", alt: "Nic", href: "https://nicnonac.com" },
     { src: "/treyson.webp", alt: "Treyson", href: "https://www.treysontsen.com" },
-    {src: "/leon.webp", alt: "Leon", href: "https://unlikeleon.com"}
+    {src: "/leon.webp", alt: "Leon", href: "https://unlikeleon.com"},
+    {src: "/eliot.webp", alt: "Eliot", href: "https://https://chignell.nz"}
 ]
 
 export default function NavReferral(){
