@@ -101,6 +101,9 @@ export default function ProjectCarousel({ images }: ProjectCarouselProps) {
               </div>
             );
           })}
+          {/* Embla's scroll range spans first to last snap, so a lone slide
+              wider than the viewport can't scroll without a second snap */}
+          {images.length === 1 && <div className={styles.spacer} aria-hidden />}
         </div>
       </div>
       {galleryIndex !== null && (

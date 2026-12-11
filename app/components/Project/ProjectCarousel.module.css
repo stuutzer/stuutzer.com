@@ -29,6 +29,12 @@
     position: relative;
 }
 
+/* Zero-width end snap; negative margin cancels the container gap */
+.spacer{
+    flex: 0 0 0;
+    margin-left: -2rem;
+}
+
 .caption{
     font-style: italic;
     margin: 0;
@@ -93,6 +99,10 @@
 
     .slide{
         height: auto;
+    }
+
+    .spacer{
+        margin-left: -1rem;
     }
 
     .image_wrapper{

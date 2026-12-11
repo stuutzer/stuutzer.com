@@ -1,0 +1,12 @@
+.form p,
+.form li{
+    margin: 0 0 1rem;
+}
+
+.form label > input{
+    margin-left: 0.5rem;
+}
+
+.form label > textarea{
+    margin-top: 0.5rem;
+}
