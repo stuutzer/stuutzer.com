@@ -83,9 +83,10 @@
 }
 
 @media (max-width: 640px){
-    /* First image sets the row height; the rest match it at their own ratio */
+    /* First image sets the row height; the rest match it at their own ratio.
+       Slides stretch to the tallest one so wrapped captions don't misalign images */
     .container{
-        align-items: flex-start;
+        align-items: stretch;
         gap: 1rem;
         height: auto;
     }
@@ -97,6 +98,7 @@
     .image_wrapper{
         flex: none;
         height: min(14rem, calc((100cqw - 2px) / var(--first-ratio, 1)));
+        margin-top: auto;
         width: auto;
     }
 
