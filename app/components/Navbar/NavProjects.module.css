@@ -10,7 +10,11 @@
 }
 
 .project_items{
-    margin: 0.7rem 0.65rem 0;
+    flex: 0 1 auto;
+    margin: 0.7rem 0.65rem 1rem;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 1px;
 }
 
 @media (max-width: 640px){
@@ -20,7 +24,7 @@
     }
 
     .project_items{
-        margin: 0.5rem 0.5rem 0;
+        margin: 0.5rem 0.5rem 0.75rem;
     }
 }
 
