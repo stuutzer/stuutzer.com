@@ -4,7 +4,7 @@ import "./globals.css";
 
 import { NavHeaderPart, NavBodyPart } from "./components/Navbar/Navbar";
 import LayoutShell from "./components/LayoutShell/LayoutShell";
-import WaveBackground from "./components/WaveBackground/WaveBackground";
+// import WaveBackground from "./components/WaveBackground/WaveBackground";
 
 const arialNarrow = localFont({
   src: "../public/fonts/arialnarrow.woff2",
@@ -31,7 +31,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${arialNarrow.variable} ${times.variable}`}>
       <body>
-        <WaveBackground />
+        {/* <WaveBackground /> */}
         <LayoutShell navHeader={<NavHeaderPart />} navBody={<NavBodyPart />}>
           {children}
         </LayoutShell>

@@ -1,5 +1,30 @@
 [
   {
+    "id": "81437607-9eab-4573-bacd-034fd3ea3ff9",
+    "slug": "twelvefortyfour",
+    "title": "TwelveFortyFour",
+    "client": null,
+    "collaborators": [],
+    "category": "Illustration",
+    "date": "2026-12-15T00:00:00.000Z",
+    "description": "WIP",
+    "images": [
+      {
+        "src": "/projects/twelvefortyfour/01.webp",
+        "alt": "TwelveFortyFour",
+        "width": 3072,
+        "height": 4096
+      },      
+      {
+        "src": "/projects/twelvefortyfour/02.webp",
+        "alt": "Analogue Original",
+        "width": 3072,
+        "height": 4096
+      }
+
+    ]
+  },
+  {
     "id": "6a7f9acf-d302-4773-bca8-f9a1ddc2c08b",
     "slug": "working-title-blue-wednesday",
     "title": "Working Title / Blue Wednesday",
