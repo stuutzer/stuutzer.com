@@ -1,0 +1,75 @@
+.about{
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 100%;
+    text-align: center;
+}
+
+.body{
+    display: flex;
+    flex-direction: column;
+    gap: 1.25em;
+    white-space: normal;
+}
+
+/* Same stretched Times as project titles, scaled up ~1.5x.
+   Wrapper height reserves the space the scaleY(5) glyphs draw into */
+.title{
+    font-family: var(--font-times), 'Times New Roman', Times, serif;
+    font-size: 80px;
+    font-weight: 400;
+    letter-spacing: -0.1rem;
+    line-height: 1;
+    transform: scaleY(5);
+}
+
+.title_wrapper{
+    align-items: center;
+    display: flex;
+    height: 18rem;
+    justify-content: center;
+    margin: 0 0 2rem;
+    width: fit-content;
+}
+
+@media (max-width: 1550px){
+    .title{
+        font-size: 60px;
+    }
+
+    .title_wrapper{
+        height: 13.5rem;
+    }
+}
+
+@media (max-width: 680px){
+    .title{
+        font-size: 44px;
+    }
+
+    .title_wrapper{
+        height: 10rem;
+    }
+}
+
+@media (max-width: 640px){
+    .title{
+        font-size: clamp(28px, 10vw, 40px);
+    }
+
+    .title_wrapper{
+        height: clamp(6.5rem, 36vw, 9rem);
+    }
+}
+
+@media (min-width: 1551px) and (max-height: 1080px){
+    .title{
+        font-size: 64px;
+    }
+
+    .title_wrapper{
+        height: 14rem;
+    }
+}

@@ -4,7 +4,7 @@ import styles from "./ProjectView.module.css";
 
 export default function ProjectView({ project }: { project: ProjectData }) {
   return (
-    <main className={styles.main}>
+    <main className={`${styles.main} ${styles.fit}`}>
       <Project
         title={project.title}
         client={project.client}

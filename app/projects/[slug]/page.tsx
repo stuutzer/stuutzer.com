@@ -10,7 +10,7 @@ export const dynamicParams = false;
 
 export async function generateStaticParams(): Promise<Params[]> {
   const projects = await getProjectSummaries();
-  return projects.map(({ slug }) => ({ slug }));
+  return projects.filter(({ href }) => !href).map(({ slug }) => ({ slug }));
 }
 
 export async function generateMetadata({

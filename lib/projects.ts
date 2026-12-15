@@ -10,6 +10,8 @@ export type ProjectImage = {
 export type Project = {
   id: string;
   slug: string;
+  // Links somewhere other than /projects/[slug] (e.g. a standalone page)
+  href?: string;
   title: string;
   client: string | null;
   collaborators: string[];
@@ -19,7 +21,11 @@ export type Project = {
   images: ProjectImage[];
 };
 
-export type ProjectSummary = Pick<Project, "id" | "slug" | "title" | "date">;
+export type ProjectSummary = Pick<Project, "id" | "slug" | "href" | "title" | "date">;
+
+export function projectHref({ slug, href }: Pick<Project, "slug" | "href">): string {
+  return href ?? `/projects/${slug}`;
+}
 
 const projects: Project[] = data
   .map((p) => ({ ...p, date: new Date(p.date) }))
@@ -30,7 +36,7 @@ export async function getProjects(): Promise<Project[]> {
 }
 
 export async function getProjectSummaries(): Promise<ProjectSummary[]> {
-  return projects.map(({ id, slug, title, date }) => ({ id, slug, title, date }));
+  return projects.map(({ id, slug, href, title, date }) => ({ id, slug, href, title, date }));
 }
 
 export async function getProjectBySlug(slug: string): Promise<Project | null> {

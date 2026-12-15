@@ -1,7 +1,7 @@
 import styles from "./NavProjects.module.css";
 
 import NavProjectItem from "./NavProjectItem";
-import { getProjectSummaries } from "@/lib/projects";
+import { getProjectSummaries, projectHref } from "@/lib/projects";
 
 function formatShortDate(date: Date): string {
   const month = date.toLocaleDateString("en-US", { month: "short" });
@@ -20,7 +20,7 @@ export default async function NavProjects() {
         {projects.map((project, i) => (
           <NavProjectItem
             key={project.id}
-            href={`/projects/${project.slug}`}
+            href={projectHref(project)}
             isHome={i === 0}
             itemName={project.title}
             date={formatShortDate(project.date)}

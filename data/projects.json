@@ -14,15 +14,26 @@
         "alt": "TwelveFortyFour",
         "width": 3072,
         "height": 4096
-      },      
+      },
       {
         "src": "/projects/twelvefortyfour/02.webp",
         "alt": "Original Sketch",
         "width": 3072,
         "height": 4096
       }
-
     ]
+  },
+  {
+    "id": "21f708ec-7375-457a-a4d1-2e9bf97c8384",
+    "slug": "stuutzer-com",
+    "href": "/about",
+    "title": "I BUILT THIS WEBSITE IN",
+    "client": null,
+    "collaborators": [],
+    "category": "Web Development",
+    "date": "2026-08-01T00:00:00.000Z",
+    "description": "",
+    "images": []
   },
   {
     "id": "6a7f9acf-d302-4773-bca8-f9a1ddc2c08b",
@@ -46,7 +57,7 @@
         "width": 1920,
         "height": 1080
       },
-            {
+      {
         "src": "/projects/blue-wednesday/03.webp",
         "alt": "35.709123295139456, 139.73544280640843",
         "width": 1080,

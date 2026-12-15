@@ -12,6 +12,7 @@ const PUBLIC_DIR = path.join(process.cwd(), "public");
 type StoredProject = {
   id: string;
   slug: string;
+  href?: string;
   title: string;
   client: string | null;
   collaborators: string[];

@@ -1,6 +1,6 @@
 import styles from "./Navbar.module.css"
 
-import { getProjectSummaries } from "@/lib/projects";
+import { getProjectSummaries, projectHref } from "@/lib/projects";
 
 import NavHeader from "./NavHeader";
 import NavAboutBanner from "./NavAboutBanner";
@@ -9,7 +9,7 @@ import NavReferral from "./NavReferral";
 
 export async function NavHeaderPart() {
   const [latest] = await getProjectSummaries();
-  const titleHref = latest ? `/projects/${latest.slug}` : "/projects";
+  const titleHref = latest ? projectHref(latest) : "/projects";
   return <NavHeader titleHref={titleHref} />;
 }
 
