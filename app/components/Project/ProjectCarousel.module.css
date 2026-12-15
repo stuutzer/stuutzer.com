@@ -123,6 +123,15 @@
         min-width: 100%;
         width: 0;
     }
+
+    /* Clamp long captions; the gallery shares .caption and keeps the full text */
+    .slide .caption{
+        -webkit-box-orient: vertical;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        line-clamp: 2;
+        overflow: hidden;
+    }
 }
 
 @media (min-width: 1281px) and (max-height: 1080px){
