@@ -324,15 +324,21 @@
     "images": [
       {
         "src": "/projects/auec-25-26-design-overhaul/01.webp",
-        "alt": "Original Logo & Drafts",
-        "width": 2560,
-        "height": 1440
+        "alt": "2026 Club Banner",
+        "width": 1450,
+        "height": 2900
       },
       {
         "src": "/projects/auec-25-26-design-overhaul/02.webp",
         "alt": "Design Update Proposal",
         "width": 1920,
         "height": 2460
+      },
+      {
+        "src": "/projects/auec-25-26-design-overhaul/03.webp",
+        "alt": "Original Logo & Drafts",
+        "width": 2560,
+        "height": 1440
       }
     ]
   },
