@@ -17,7 +17,7 @@
       },      
       {
         "src": "/projects/twelvefortyfour/02.webp",
-        "alt": "Analogue Original",
+        "alt": "Original Sketch",
         "width": 3072,
         "height": 4096
       }
@@ -27,20 +27,30 @@
   {
     "id": "6a7f9acf-d302-4773-bca8-f9a1ddc2c08b",
     "slug": "working-title-blue-wednesday",
-    "title": "Working Title / Blue Wednesday",
+    "title": "Blue Wednesday",
     "client": null,
-    "collaborators": [
-      "Leon Huang"
-    ],
+    "collaborators": [],
     "category": "Graphic Design",
     "date": "2026-12-01T00:00:00.000Z",
-    "description": "Collaborative work in progress. Please check back soon.",
+    "description": "I took some photos of my friends on my flip phone while hanging out in Tokyo last month, and it’s interesting that even though the camera can’t capture for shit, the photos end up resonating more than something you would capture on an iPhone because your imagination has to fill in the missing details that the image can’t replicate. \r\n\r\nColour palette is derived from a kei car I saw on the side of the street.",
     "images": [
       {
-        "src": "/projects/working-title-blue-wednesday/01.webp",
+        "src": "/projects/blue-wednesday/01.webp",
         "alt": "Blue Wednesday",
         "width": 3840,
         "height": 1080
+      },
+      {
+        "src": "/projects/blue-wednesday/02.webp",
+        "alt": "35.70200124504234, 139.7702496188888",
+        "width": 1920,
+        "height": 1080
+      },
+            {
+        "src": "/projects/blue-wednesday/03.webp",
+        "alt": "35.709123295139456, 139.73544280640843",
+        "width": 1080,
+        "height": 1920
       }
     ]
   },
