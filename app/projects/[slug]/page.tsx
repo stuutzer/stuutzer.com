@@ -22,7 +22,7 @@ export async function generateMetadata({
   const project = await getProjectBySlug(slug);
   if (!project) return { title: "Project not found" };
   return {
-    title: `${project.title} — stuutzer`,
+    title: `${project.title} | stuutzer.com`,
     description: project.description,
   };
 }

@@ -6,7 +6,7 @@ import { capitalizeDescenders } from "@/lib/title";
 import styles from "./page.module.css";
 
 export const metadata: Metadata = {
-  title: "I BUILT THIS WEBSITE IN — stuutzer",
+  title: "About — stuutzer",
   alternates: { canonical: "/about" },
 };
 
@@ -15,7 +15,7 @@ export default function About() {
     <main className={viewStyles.main}>
       <article className={styles.about}>
         <div className={styles.title_wrapper}>
-          <h1 className={styles.title}>{capitalizeDescenders("Fuck You for Visiting")}</h1>
+          <h1 className={styles.title}>{capitalizeDescenders("Fxxx You for Visiting")}</h1>
         </div>
         <div className={`${projectStyles.description} ${styles.body}`}>
           <p>
