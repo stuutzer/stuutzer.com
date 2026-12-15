@@ -6,7 +6,7 @@ import { capitalizeDescenders } from "@/lib/title";
 import styles from "./page.module.css";
 
 export const metadata: Metadata = {
-  title: "About — stuutzer",
+  title: "About | stuutzer.com",
   alternates: { canonical: "/about" },
 };
 
