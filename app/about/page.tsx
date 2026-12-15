@@ -19,7 +19,7 @@ export default function About() {
         </div>
         <div className={`${projectStyles.description} ${styles.body}`}>
           <p>
-            stuutzer is a mispelling of &quot;stutzer&quot;, which is an old word for dandy in german.
+            stuutzer is a misspelling of &quot;stutzer&quot;, which is an old word for dandy in german.
             <br />
             But to me, I know stutzer as a designation for cool robots from Advance of Zeta.
           </p>
