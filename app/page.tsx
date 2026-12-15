@@ -1,21 +1,25 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 
-import ProjectView from "@/app/components/Project/ProjectView";
-import { getProjects } from "@/lib/projects";
+import { getProjects, projectHref } from "@/lib/projects";
+
+// Static export can't send HTTP redirects, so "/" meta-refreshes to the latest project's URL
+async function latestHref() {
+  const [first] = await getProjects();
+  if (!first) notFound();
+  return projectHref(first);
+}
 
 export async function generateMetadata(): Promise<Metadata> {
-  const [first] = await getProjects();
-  if (!first) return {};
-  return {
-    title: `${first.title} — stuutzer`,
-    description: first.description,
-    alternates: { canonical: "/" },
-  };
+  return { alternates: { canonical: await latestHref() } };
 }
 
 export default async function Home() {
-  const [first] = await getProjects();
-  if (!first) notFound();
-  return <ProjectView project={first} />;
+  const href = await latestHref();
+  return (
+    <>
+      <meta httpEquiv="refresh" content={`0;url=${href}`} />
+      <a href={href}>Continue to latest project</a>
+    </>
+  );
 }

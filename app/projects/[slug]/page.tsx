@@ -24,6 +24,7 @@ export async function generateMetadata({
   return {
     title: `${project.title} | stuutzer.com`,
     description: project.description,
+    alternates: { canonical: `/projects/${slug}` },
   };
 }
 

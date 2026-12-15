@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import useEmblaCarousel from "embla-carousel-react";
 import styles from "./ProjectCarousel.module.css";
 import ProjectGallery from "./ProjectGallery";
@@ -11,6 +11,19 @@ type ProjectCarouselProps = {
 };
 
 const DRAG_THRESHOLD = 5;
+const IMAGE_PARAM = "image";
+
+// Filename without extension, so deeplinks survive reordering images
+function imageId(src: string) {
+  return src.slice(src.lastIndexOf("/") + 1).replace(/\.[^.]+$/, "");
+}
+
+function urlWithImage(id: string | null) {
+  const url = new URL(window.location.href);
+  if (id === null) url.searchParams.delete(IMAGE_PARAM);
+  else url.searchParams.set(IMAGE_PARAM, id);
+  return url.toString();
+}
 
 export default function ProjectCarousel({ images }: ProjectCarouselProps) {
   const [emblaRef] = useEmblaCarousel({
@@ -25,6 +38,41 @@ export default function ProjectCarousel({ images }: ProjectCarouselProps) {
   const pointerStart = useRef<{ x: number; y: number } | null>(null);
   const dragged = useRef(false);
   const [galleryIndex, setGalleryIndex] = useState<number | null>(null);
+  // Whether opening the gallery added a history entry that closing should pop
+  const pushedEntry = useRef(false);
+
+  useEffect(() => {
+    const syncFromUrl = () => {
+      const id = new URLSearchParams(window.location.search).get(IMAGE_PARAM);
+      const index = images.findIndex((image) => imageId(image.src) === id);
+      if (index === -1) pushedEntry.current = false;
+      setGalleryIndex(index === -1 ? null : index);
+    };
+    syncFromUrl();
+    window.addEventListener("popstate", syncFromUrl);
+    return () => window.removeEventListener("popstate", syncFromUrl);
+  }, [images]);
+
+  const openGallery = (index: number) => {
+    window.history.pushState(null, "", urlWithImage(imageId(images[index].src)));
+    pushedEntry.current = true;
+    setGalleryIndex(index);
+  };
+
+  const changeGalleryIndex = (index: number) => {
+    window.history.replaceState(null, "", urlWithImage(imageId(images[index].src)));
+    setGalleryIndex(index);
+  };
+
+  const closeGallery = () => {
+    if (pushedEntry.current) {
+      // popstate clears galleryIndex
+      window.history.back();
+      return;
+    }
+    window.history.replaceState(null, "", urlWithImage(null));
+    setGalleryIndex(null);
+  };
 
   const handlePointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
     pointerStart.current = { x: event.clientX, y: event.clientY };
@@ -45,7 +93,7 @@ export default function ProjectCarousel({ images }: ProjectCarouselProps) {
     index: number,
   ) => {
     event.preventDefault();
-    if (!dragged.current) setGalleryIndex(index);
+    if (!dragged.current) openGallery(index);
   };
 
   const first = images[0];
@@ -110,8 +158,8 @@ export default function ProjectCarousel({ images }: ProjectCarouselProps) {
         <ProjectGallery
           images={images}
           index={galleryIndex}
-          onIndexChange={setGalleryIndex}
-          onClose={() => setGalleryIndex(null)}
+          onIndexChange={changeGalleryIndex}
+          onClose={closeGallery}
         />
       )}
     </div>
