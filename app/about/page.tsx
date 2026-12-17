@@ -23,7 +23,7 @@ export default function About() {
             <br />
             But to me, I know stutzer as a designation for cool robots from Advance of Zeta.
           </p>
-          <p>stuutzer.com is an archive of creative work.</p>
+          <p>stuutzer.com is an archive of work.</p>
           <p>&copy; {new Date().getFullYear()} justin tu. Reproduction is Prohibited.</p>
         </div>
       </article>
