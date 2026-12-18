@@ -66,7 +66,6 @@ export default function WaveBackground() {
       if (disposed) return;
 
       const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
       container.appendChild(renderer.domElement);
 
       const scene = new THREE.Scene();
@@ -110,7 +109,9 @@ export default function WaveBackground() {
 
       const resize = () => {
         const { clientWidth: w, clientHeight: h } = container;
-        renderer.setSize(w, h, false);
+        if (!w || !h) return;
+        const dpr = Math.min(window.devicePixelRatio, 2);
+        renderer.setSize(Math.floor(w * dpr), Math.floor(h * dpr), false);
         camera.aspect = w / h;
         camera.updateProjectionMatrix();
       };
